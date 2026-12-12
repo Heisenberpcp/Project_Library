@@ -2,20 +2,17 @@
 import BookCard from '../components/BookCard.vue'
 import Search from '../components/SearchBar.vue'
 import AppHeader from '../components/AppHeader.vue'
+import BookTest from '../components/BookTest.vue'
 </script>
 <template>
   <AppHeader />
   <main>
-    
     <section>
       <Search />
     </section>
-    <div class="book-card-container">
-      <BookCard />
-      <BookCard />
-      <BookCard />
-      <BookCard />
-    </div>
+    <div class="book-card-container"><BookCard /></div>
+
+    <div class="book-card-container"><BookTest /></div>
   </main>
 </template>
 

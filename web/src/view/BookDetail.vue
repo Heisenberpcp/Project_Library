@@ -2,42 +2,44 @@
 import { ref } from 'vue'
 import AppHeader from '../components/AppHeader.vue'
 import BookPoster from '../assets/BookPoster.jpg'
+import book from '../components/BookCard.vue'
 
-interface Book {
-  title: string
-  subtitle: string
-  author: string
 
-  genres: string[]
+// interface Book {
+//   title: string
+//   subtitle: string
+//   author: string
 
-  description: string
-  details: {
-    publisher: string
-    publishedDate: string
-    pages: number
-    language: string
-    isbn: string
-    format: string
-  }
-}
+//   genres: string[]
 
-const book = ref<Book>({
-  title: 'Where will your book take you?',
-  subtitle: 'Secrets of the Forgotten Realm',
-  author: 'Sokha Chan',
-  genres: ['Fantasy', 'Mystery', 'Adventure'],
-  
-  description:
-    'When a young archivist discovers an uncataloged manuscript hidden beneath the old library, every page begins rewriting itself to match her own memories. To save her city from vanishing into myth, she must uncover the author before the final chapter closes.',
-  details: {
-    publisher: 'Mekong Press',
-    publishedDate: 'October 12, 2026',
-    pages: 348,
-    language: 'English',
-    isbn: '978-9924-55-019-2',
-    format: 'Paperback / eBook',
-  },
-})
+//   description: string
+//   details: {
+//     publisher: string
+//     publishedDate: string
+//     pages: number
+//     language: string
+//     isbn: string
+//     format: string
+//   }
+// }
+
+// const book = ref<Book>({
+//   title: 'Where will your book take you?',
+//   subtitle: 'Secrets of the Forgotten Realm',
+//   author: 'Sokha Chan',
+//   genres: ['Fantasy', 'Mystery', 'Adventure'],
+
+//   description:
+//     'When a young archivist discovers an uncataloged manuscript hidden beneath the old library, every page begins rewriting itself to match her own memories. To save her city from vanishing into myth, she must uncover the author before the final chapter closes.',
+//   details: {
+//     publisher: 'Mekong Press',
+//     publishedDate: 'October 12, 2026',
+//     pages: 348,
+//     language: 'English',
+//     isbn: '978-9924-55-019-2',
+//     format: 'Paperback / eBook',
+//   },
+// })
 </script>
 
 <template>
@@ -57,7 +59,7 @@ const book = ref<Book>({
           </span>
         </div>
 
-        <h1 class="book-title">{{ book.title }}</h1>
+        <h1 class="text-[2rem] m-0 leading-[1.2]">{{ book.title }}</h1>
         <p v-if="book.subtitle" class="book-subtitle">{{ book.subtitle }}</p>
         <p class="book-author">
           By <strong>{{ book.author }}</strong>
@@ -146,12 +148,6 @@ const book = ref<Book>({
   font-weight: 600;
   padding: 0.25rem 0.75rem;
   border-radius: 999px;
-}
-
-.book-title {
-  font-size: 2rem;
-  margin: 0;
-  line-height: 1.2;
 }
 
 .book-subtitle {

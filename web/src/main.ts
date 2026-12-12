@@ -8,6 +8,7 @@ import PopularPage from './view/PopularPage.vue'
 import BookDetail from './view/BookDetail.vue'
 import LogIn from './view/LogIn.vue'
 import RegiSter from './view/RegiSter.vue'
+import './index.css'
 
 export const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -17,11 +18,12 @@ export const router = createRouter({
       name: 'home',
       component: MainPage,
     },
-    {
-      path: '/BookDetail',
-      name: 'BookDetail',
-      component: BookDetail,
-    },
+    // {
+    //   path: '/BookDetail/:id',
+    //   name: 'BookDetail',
+    //   component: BookDetail,
+    //   props: true,
+    // },
     {
       path: '/LoanPage',
       name: 'loan',
@@ -37,7 +39,7 @@ export const router = createRouter({
       name: 'login',
       component: LogIn,
     },
-     {
+    {
       path: '/register',
       name: 'register',
       component: RegiSter,

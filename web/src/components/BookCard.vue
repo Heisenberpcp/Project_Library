@@ -1,45 +1,14 @@
 <script setup lang="ts">
 import BookPoster from '../assets/BookPoster.jpg'
 import { ref } from 'vue'
-interface Book {
-  title: string
-  subtitle: string
-  author: string
+import type { Book } from '../Data/types.ts'
+import { mockBooks } from '../Data/book.ts'
 
-  genres: string[]
-
-  description: string
-  details: {
-    publisher: string
-    publishedDate: string
-    pages: number
-    language: string
-    isbn: string
-    format: string
-  }
-}
-
-const book = ref<Book>({
-  title: 'Where will your book take you?',
-  subtitle: 'Secrets of the Forgotten Realm',
-  author: 'Sokha Chan',
-  genres: ['Fantasy', 'Mystery', 'Adventure'],
-
-  description:
-    'When a young archivist discovers an uncataloged manuscript hidden beneath the old library, every page begins rewriting itself to match her own memories. To save her city from vanishing into myth, she must uncover the author before the final chapter closes.',
-  details: {
-    publisher: 'Mekong Press',
-    publishedDate: 'October 12, 2026',
-    pages: 348,
-    language: 'English',
-    isbn: '978-9924-55-019-2',
-    format: 'Paperback / eBook',
-  },
-})
+const book = ref<Book | null>(mockBooks[0] ?? null)
 </script>
 
 <template>
-  <main>
+  <main v-if="book">
     <RouterLink to="/BookDetail" class="book-card-link">
       <div class="BookCard">
         <div class="BookPoster">
@@ -65,6 +34,7 @@ const book = ref<Book>({
       </div>
     </RouterLink>
   </main>
+  <p v-else>No books available.</p>
 </template>
 
 <style scoped>

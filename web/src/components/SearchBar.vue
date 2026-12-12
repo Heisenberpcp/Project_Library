@@ -33,8 +33,8 @@ function handleSearch() {
         @input="handleSearch"
       />
 
-      <button type="submit" class="search-btn">Search</button>
-      <select v-model="searchBy" class="search-select" @change="handleSearch">
+      <button type="submit" class="btn">Search</button>
+      <select v-model="searchBy" class="btn" @change="handleSearch">
         <option value="title">Title</option>
         <option value="author">Author</option>
         <option value="year">Year</option>
@@ -44,14 +44,12 @@ function handleSearch() {
     <div class="results-toolbar">
       <div class="sort-control">
         <label for="sort-select" class="sort-label">Sort by:</label>
-        <select id="sort-select" v-model="sortBy" class="sort-select" @change="handleSearch">
+        <select id="sort-select" v-model="sortBy" class="btn" @change="handleSearch">
           <option value="title">A-Z</option>
           <option value="new">Newest</option>
           <option value="old">Oldest</option>
         </select>
-        <h1 class="results-title">
-          Results<span v-if="searchQuery">: "6"</span>
-        </h1>
+        <h1 class="results-title">Results<span v-if="searchQuery">: "6"</span></h1>
       </div>
     </div>
   </div>
@@ -71,9 +69,7 @@ function handleSearch() {
   width: 100%;
 }
 
-.search-select,
-.search-input,
-.search-btn {
+.search-input {
   padding: 10px 14px;
   font-size: 0.95rem;
   border-radius: 6px;
